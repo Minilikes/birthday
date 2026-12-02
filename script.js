@@ -138,7 +138,7 @@ function openBirthdayVideo() {
 function openBirthdayPhoto() {
   document.querySelector(".surprise-fallback")?.remove();
   surpriseTitle.hidden = false;
-  surpriseTitle.textContent = "A little birthday magic for you, Shruti Didi!";
+  surpriseTitle.textContent = "Happy Birthday, Shruti Didi!";
   surpriseFooter.hidden = false;
   surpriseClose.setAttribute("aria-label", "Close birthday photo");
   surpriseVideo.pause();
