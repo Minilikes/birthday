@@ -90,7 +90,11 @@ function openGift(index) {
     mediaFrame.replaceChildren();
     openBirthdayVideo();
   } else if (gift.kind === "letter") {
-    mediaFrame.replaceChildren();
+    const photo = document.createElement("img");
+    photo.className = "letter-photo";
+    photo.src = "assets/letter-photo.jpg";
+    photo.alt = "Shruti and Mini smiling together";
+    mediaFrame.replaceChildren(photo);
     letterText.textContent = birthdayLetter;
   } else {
     mediaFrame.replaceChildren();

@@ -7,6 +7,7 @@ A mobile-friendly birthday page made with plain HTML, CSS, and JavaScript. Open 
 Put your media files in an `assets` folder at the project root:
 
 - `birthday-video.mp4` — video shown in the first gift
+- `letter-photo.jpg` — photo displayed above the letter in the second gift
 - `birthday-photo.jpg` — photo shown in the third gift
 - `birthday-song.wav` — instrumental Happy Birthday melody started with the third gift
 
