@@ -31,6 +31,7 @@ const giftButtons = [...document.querySelectorAll(".gift")];
 const surpriseOverlay = document.querySelector("#surprise-overlay");
 const surpriseTitle = document.querySelector("#surprise-title");
 const surpriseFooter = document.querySelector("#surprise-footer");
+const celebrationCharms = document.querySelector(".celebration-charms");
 const surpriseVideo = document.querySelector("#surprise-video");
 const surpriseImage = document.querySelector("#surprise-image");
 const surpriseBackdrop = document.querySelector("#surprise-backdrop");
@@ -111,6 +112,7 @@ function openGift(index) {
 
 function openBirthdayVideo() {
   document.querySelector(".surprise-fallback")?.remove();
+  celebrationCharms.hidden = true;
   surpriseVideo.className = "surprise-video";
   surpriseTitle.hidden = true;
   surpriseFooter.hidden = true;
@@ -141,6 +143,7 @@ function openBirthdayVideo() {
 
 function openBirthdayPhoto() {
   document.querySelector(".surprise-fallback")?.remove();
+  celebrationCharms.hidden = false;
   surpriseTitle.hidden = false;
   surpriseTitle.textContent = "Happy Birthday, Shruti Didi!";
   surpriseFooter.hidden = false;
@@ -197,10 +200,9 @@ function startBirthdaySong() {
 function closeSurprise() {
   surpriseVideo.pause();
   if (currentGift === 0) {
-    surpriseVideo.className = "video-preview";
-    surpriseVideo.hidden = false;
-    mediaFrame.classList.add("video-preview-frame");
-    mediaFrame.replaceChildren(surpriseVideo);
+    surpriseVideo.hidden = true;
+    mediaFrame.classList.remove("video-preview-frame");
+    mediaFrame.replaceChildren();
   }
   surpriseOverlay.hidden = true;
   document.body.classList.remove("has-surprise-open");
