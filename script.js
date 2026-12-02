@@ -168,7 +168,7 @@ function openBirthdayPhoto() {
 
 function startBirthdaySong() {
   if (!birthdaySong) {
-    birthdaySong = new Audio("assets/birthday-song.wav");
+    birthdaySong = new Audio("assets/birthday-song.m4a");
     birthdaySong.loop = true;
     birthdaySong.controls = true;
     birthdaySong.setAttribute("aria-label", "Birthday song playback controls");
