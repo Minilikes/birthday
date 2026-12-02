@@ -403,6 +403,11 @@ h2 {
   background: #f4e9e3;
 }
 
+.media-frame audio {
+  width: min(100% - 24px, 360px);
+  margin: 0 12px 12px;
+}
+
 .audio-controls {
   width: 100%;
   padding: 10px;

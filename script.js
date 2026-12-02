@@ -16,7 +16,7 @@ const gifts = [
     kicker: "GIFT NO. 03",
     kind: "image",
     placeholder:
-      "Add your photo as <strong>assets/birthday-photo.jpg</strong><br />and your song as <strong>assets/birthday-song.mp3</strong>",
+      "Add your photo as <strong>assets/birthday-photo.jpg</strong><br />The happy birthday song is included.",
     icon: "♡",
   },
 ];
@@ -114,18 +114,21 @@ function openGift(index) {
 
 function startBirthdaySong() {
   if (!birthdaySong) {
-    birthdaySong = new Audio("assets/birthday-song.mp3");
+    birthdaySong = new Audio("assets/birthday-song.wav");
     birthdaySong.loop = true;
+    birthdaySong.controls = true;
+    birthdaySong.setAttribute("aria-label", "Birthday song playback controls");
+    mediaFrame.append(birthdaySong);
   }
 
   birthdaySong.play().catch(() => {
     const audioControls = document.createElement("div");
     audioControls.className = "audio-controls";
     const note = document.createElement("span");
-    note.textContent = "Add your song as assets/birthday-song.mp3";
+    note.textContent = "Tap play to start the birthday song";
     const playButton = document.createElement("button");
     playButton.type = "button";
-    playButton.textContent = "Try the birthday song";
+    playButton.textContent = "Play birthday song";
     playButton.addEventListener("click", () => birthdaySong.play());
     audioControls.append(note, playButton);
     mediaFrame.append(audioControls);
