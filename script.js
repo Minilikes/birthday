@@ -21,12 +21,7 @@ const gifts = [
   },
 ];
 
-// Replace this text with your personal birthday letter.
-const birthdayLetter = `I hope your day is filled with all the little things that make you smile.
-
-You make life brighter just by being you. I am so lucky to celebrate you today and always.
-
-Happy birthday!`;
+const birthdayLetter = `I wish you a very happy birthday, Shruti Didi. I hope you have a great year and the best future. Bhagwan aapko bahut ameer banaye thankyou for always being there for me love you 💋💋💋💋`;
 
 const welcomeNote = document.querySelector("#welcome-note");
 const giftArea = document.querySelector("#gift-area");
