@@ -3,8 +3,6 @@ const gifts = [
     title: "A little movie for you",
     kicker: "GIFT NO. 01",
     kind: "video",
-    placeholder: "Add your video as <strong>assets/birthday-video.mp4</strong>",
-    icon: "▶",
   },
   {
     title: "A note from my heart",
@@ -15,9 +13,6 @@ const gifts = [
     title: "One last little surprise",
     kicker: "GIFT NO. 03",
     kind: "image",
-    placeholder:
-      "Add your photo as <strong>assets/birthday-photo.jpg</strong><br />The happy birthday song is included.",
-    icon: "♡",
   },
 ];
 
@@ -34,6 +29,8 @@ const progress = document.querySelector("#progress");
 const pageMessage = document.querySelector("#page-message");
 const giftButtons = [...document.querySelectorAll(".gift")];
 const surpriseOverlay = document.querySelector("#surprise-overlay");
+const surpriseTitle = document.querySelector("#surprise-title");
+const surpriseVideo = document.querySelector("#surprise-video");
 const surpriseImage = document.querySelector("#surprise-image");
 const surpriseBackdrop = document.querySelector("#surprise-backdrop");
 const surpriseAudio = document.querySelector("#surprise-audio");
@@ -41,13 +38,6 @@ const surpriseClose = document.querySelector("#surprise-close");
 
 let currentGift = -1;
 let birthdaySong;
-
-function showMediaPlaceholder(icon, message) {
-  const placeholder = document.createElement("div");
-  placeholder.className = "media-placeholder";
-  placeholder.innerHTML = `<span class="placeholder-icon" aria-hidden="true">${icon}</span>${message}`;
-  mediaFrame.replaceChildren(placeholder);
-}
 
 function updateProgress() {
   document.querySelectorAll(".progress-step").forEach((step) => {
@@ -82,6 +72,8 @@ function openGift(index) {
   const gift = gifts[index];
   const previousVideo = mediaFrame.querySelector("video");
   if (previousVideo) previousVideo.pause();
+  surpriseVideo.pause();
+  if (birthdaySong && gift.kind !== "image") birthdaySong.pause();
 
   surpriseOverlay.hidden = true;
   document.body.classList.remove("has-surprise-open");
@@ -95,21 +87,8 @@ function openGift(index) {
   animateGift(giftButtons[index]);
 
   if (gift.kind === "video") {
-    const video = document.createElement("video");
-    video.controls = true;
-    video.playsInline = true;
-    video.preload = "metadata";
-    video.src = "assets/birthday-video.mp4";
-    video.setAttribute("aria-label", "Your birthday video");
-    video.addEventListener(
-      "error",
-      () => showMediaPlaceholder(gift.icon, gift.placeholder),
-      { once: true },
-    );
-    mediaFrame.replaceChildren(video);
-    video.play().catch(() => {
-      // The video controls remain available if the browser blocks autoplay.
-    });
+    mediaFrame.replaceChildren();
+    openBirthdayVideo();
   } else if (gift.kind === "letter") {
     mediaFrame.replaceChildren();
     letterText.textContent = birthdayLetter;
@@ -122,11 +101,45 @@ function openGift(index) {
   updateGiftButtons();
 }
 
+function openBirthdayVideo() {
+  document.querySelector(".surprise-fallback")?.remove();
+  surpriseTitle.textContent = "A little video made just for you, Shruti Didi!";
+  surpriseClose.setAttribute("aria-label", "Close birthday video");
+  surpriseBackdrop.hidden = true;
+  surpriseImage.hidden = true;
+  surpriseVideo.hidden = false;
+  surpriseVideo.src = "assets/birthday-video.mp4";
+  surpriseAudio.hidden = true;
+  surpriseVideo.addEventListener(
+    "error",
+    () => {
+      surpriseVideo.hidden = true;
+      const placeholder = document.createElement("p");
+      placeholder.className = "surprise-fallback";
+      placeholder.textContent = "Your birthday video will be here soon. Happy birthday, Shruti Didi!";
+      document.querySelector(".surprise-content").insertBefore(placeholder, surpriseAudio);
+    },
+    { once: true },
+  );
+  surpriseOverlay.hidden = false;
+  document.body.classList.add("has-surprise-open");
+  surpriseClose.focus();
+  surpriseVideo.play().catch(() => {
+    // The full-screen video controls stay available if autoplay is blocked.
+  });
+}
+
 function openBirthdayPhoto() {
   document.querySelector(".surprise-fallback")?.remove();
+  surpriseTitle.textContent = "A little birthday magic for you, Shruti Didi!";
+  surpriseClose.setAttribute("aria-label", "Close birthday photo");
+  surpriseVideo.pause();
+  surpriseVideo.hidden = true;
   surpriseImage.hidden = false;
   surpriseImage.src = "assets/birthday-photo.jpg";
   surpriseBackdrop.src = "assets/birthday-photo.jpg";
+  surpriseBackdrop.hidden = false;
+  surpriseAudio.hidden = false;
   surpriseImage.addEventListener(
     "error",
     () => {
@@ -170,6 +183,7 @@ function startBirthdaySong() {
 }
 
 function closeSurprise() {
+  surpriseVideo.pause();
   surpriseOverlay.hidden = true;
   document.body.classList.remove("has-surprise-open");
   giftButtons[currentGift].focus();
@@ -189,5 +203,4 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-showMediaPlaceholder(gifts[0].icon, gifts[0].placeholder);
 updateGiftButtons();

@@ -12,4 +12,4 @@ Put your media files in an `assets` folder at the project root:
 
 Edit the `birthdayLetter` text near the top of `script.js` to change your letter. The included instrumental birthday melody starts when the third gift opens and has playback controls. Browsers may block audio/video autoplay; the video has built-in playback controls.
 
-Tap the gift boxes themselves to open them in order. The lids animate as they open, and the final box reveals a full-screen photo celebration with the birthday song and floating charms. The photo view can be closed with its close button or the Escape key. The page adapts to narrow mobile screens and respects reduced-motion preferences.
+Tap the numbered boxes (1, 2, 3) to open them in order. The lids animate as they open, and the first box plays its video full-screen. The final box reveals a full-screen photo celebration with the birthday song and floating charms. Either full-screen view can be closed with its close button or the Escape key. The page adapts to narrow mobile screens and respects reduced-motion preferences.

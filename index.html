@@ -50,20 +50,17 @@
 
           <div class="gift-area" id="gift-area">
             <div class="gift-row" aria-label="Three birthday gifts">
-              <button class="gift gift-one" data-gift="1" type="button" aria-label="Open gift 1: a little movie">
-                <span class="gift-number">01</span>
+              <button class="gift gift-one" data-gift="1" type="button" aria-label="Open box 1">
                 <span class="gift-box" aria-hidden="true"><i></i></span>
-                <span class="gift-label">a little movie</span>
+                <span class="gift-label">1</span>
               </button>
-              <button class="gift gift-two" data-gift="2" type="button" aria-label="Open gift 2: a little note" disabled>
-                <span class="gift-number">02</span>
+              <button class="gift gift-two" data-gift="2" type="button" aria-label="Open box 2" disabled>
                 <span class="gift-box" aria-hidden="true"><i></i></span>
-                <span class="gift-label">a little note</span>
+                <span class="gift-label">2</span>
               </button>
-              <button class="gift gift-three" data-gift="3" type="button" aria-label="Open gift 3: one last surprise" disabled>
-                <span class="gift-number">03</span>
+              <button class="gift gift-three" data-gift="3" type="button" aria-label="Open box 3" disabled>
                 <span class="gift-box" aria-hidden="true"><i></i></span>
-                <span class="gift-label">one last surprise</span>
+                <span class="gift-label">3</span>
               </button>
             </div>
 
@@ -118,6 +115,15 @@
       <button class="surprise-close" id="surprise-close" type="button" aria-label="Close birthday photo">×</button>
       <div class="surprise-content">
         <p class="surprise-caption" id="surprise-title">A little birthday magic for you, Shruti Didi!</p>
+        <video
+          class="surprise-video"
+          id="surprise-video"
+          controls
+          playsinline
+          preload="metadata"
+          aria-label="Birthday video for Shruti Didi"
+          hidden
+        ></video>
         <img class="surprise-image" id="surprise-image" alt="A guinea pig celebrating Shruti Didi's birthday" />
         <div class="surprise-audio" id="surprise-audio"></div>
         <p class="surprise-footer">Happy birthday, with love from Mini <span aria-hidden="true">♡</span></p>
