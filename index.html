@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fbf4ed" />
+    <meta
+      name="description"
+      content="A little birthday surprise, wrapped with love."
+    />
+    <title>A Birthday Surprise</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="favicon.svg"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar" aria-label="Birthday journal">
+        <a class="brand" href="#" aria-label="Birthday journal home">
+          <span class="brand-mark" aria-hidden="true">✿</span>
+          <span>little birthday journal</span>
+        </a>
+        <span class="date-stamp">a day just for you</span>
+      </header>
+
+      <section class="birthday-card" aria-live="polite">
+        <div class="paper-hole" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="card-content">
+          <div class="eyebrow"><span aria-hidden="true">✧</span> TODAY IS YOUR DAY <span aria-hidden="true">✧</span></div>
+          <h1 id="page-title">Happy<br class="mobile-break" /> Birthday!</h1>
+          <p class="intro" id="page-message">
+            A little bundle of love, made just for you.
+          </p>
+
+          <div class="welcome-note" id="welcome-note">
+            <span class="note-doodle" aria-hidden="true">♡</span>
+            <p>Three little gifts are waiting inside.<br />Shall we open them together?</p>
+            <span class="note-signoff">with lots of love,</span>
+          </div>
+
+          <div class="gift-area" id="gift-area" hidden>
+            <div class="gift-row" aria-label="Three birthday gifts">
+              <div class="gift gift-one" data-gift="1">
+                <span class="gift-number">01</span>
+                <span class="gift-box" aria-hidden="true"><i></i></span>
+                <span class="gift-label">a little movie</span>
+              </div>
+              <div class="gift gift-two" data-gift="2">
+                <span class="gift-number">02</span>
+                <span class="gift-box" aria-hidden="true"><i></i></span>
+                <span class="gift-label">a little note</span>
+              </div>
+              <div class="gift gift-three" data-gift="3">
+                <span class="gift-number">03</span>
+                <span class="gift-box" aria-hidden="true"><i></i></span>
+                <span class="gift-label">one last surprise</span>
+              </div>
+            </div>
+
+            <article class="gift-content" id="gift-content" hidden>
+              <div class="content-heading">
+                <span class="tiny-flower" aria-hidden="true">✿</span>
+                <p id="gift-kicker">GIFT NO. 01</p>
+              </div>
+              <h2 id="gift-title"></h2>
+              <div class="media-frame" id="media-frame"></div>
+              <div class="letter-paper" id="letter-paper" hidden>
+                <p class="letter-greeting">My dear,</p>
+                <p id="letter-text"></p>
+                <p class="letter-signoff">All my love, <span>♡</span></p>
+              </div>
+            </article>
+          </div>
+
+          <button class="action-button" id="action-button" type="button">
+            Open your first gift <span aria-hidden="true">↗</span>
+          </button>
+          <p class="tap-hint" id="tap-hint">tap the button to begin your surprises</p>
+          <div class="progress" id="progress" aria-label="Birthday surprise progress" hidden>
+            <span class="progress-step is-current" data-step="1">01</span>
+            <span class="progress-line"></span>
+            <span class="progress-step" data-step="2">02</span>
+            <span class="progress-line"></span>
+            <span class="progress-step" data-step="3">03</span>
+          </div>
+        </div>
+        <span class="corner-scribble" aria-hidden="true">♡</span>
+      </section>
+
+      <footer class="footer">
+        <span>made with <span aria-label="love">♥</span> for your special day</span>
+        <span class="footer-sparkle" aria-hidden="true">✧ &nbsp; ✿ &nbsp; ✧</span>
+      </footer>
+    </main>
+  </body>
+</html>

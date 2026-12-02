@@ -1,0 +1,15 @@
+# A Birthday Surprise
+
+A mobile-friendly birthday page made with plain HTML, CSS, and JavaScript. Open `index.html` in a browser or host the repository as a static site.
+
+## Personalize the gifts
+
+Put your media files in an `assets` folder at the project root:
+
+- `birthday-video.mp4` — video shown in the first gift
+- `birthday-photo.jpg` — photo shown in the third gift
+- `birthday-song.mp3` — song started with the third gift
+
+Edit the `birthdayLetter` text near the top of `script.js` to add your letter. The site includes a sample letter and friendly placeholders until your media is added. Browsers may block audio/video autoplay; the video has built-in playback controls.
+
+The page reveals one gift at a time using the button below the notebook card. It adapts to narrow mobile screens and respects reduced-motion preferences.
