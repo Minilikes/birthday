@@ -544,13 +544,14 @@ h2 {
 
 .surprise-caption {
   position: absolute;
-  top: max(23px, env(safe-area-inset-top));
-  left: 12%;
-  right: 12%;
+  top: max(38px, env(safe-area-inset-top));
+  left: 10%;
+  right: 10%;
   margin: 0;
   color: #fff8f1;
   font-family: "Playfair Display", Georgia, serif;
-  font-size: clamp(19px, 4vw, 29px);
+  font-size: clamp(22px, 4.4vw, 32px);
+  line-height: 1.2;
   text-shadow: 0 2px 16px rgb(0 0 0 / 35%);
 }
 
@@ -659,7 +660,7 @@ body.has-surprise-open {
 
 .celebration-charms {
   position: absolute;
-  z-index: 1;
+  z-index: 3;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
@@ -668,9 +669,9 @@ body.has-surprise-open {
 .celebration-charm {
   position: absolute;
   color: #f2c5bd;
-  font-size: clamp(21px, 5vw, 38px);
-  opacity: 0.8;
-  animation: charm-float 4s ease-in-out infinite, charm-twinkle 2.8s ease-in-out infinite;
+  font-size: clamp(24px, 5.5vw, 42px);
+  opacity: 0.9;
+  animation: charm-float 3.4s ease-in-out infinite, charm-twinkle 2.2s ease-in-out infinite;
 }
 
 .charm-one {
@@ -711,6 +712,37 @@ body.has-surprise-open {
   color: #e8c99a;
   font-size: 25px;
   animation-delay: -3s;
+}
+
+.charm-seven {
+  top: 42%;
+  left: 19%;
+  color: #e8c99a;
+  font-size: 22px;
+  animation-delay: -0.5s;
+}
+
+.charm-eight {
+  right: 19%;
+  bottom: 36%;
+  font-size: 23px;
+  animation-delay: -1.7s;
+}
+
+.charm-nine {
+  top: 57%;
+  right: 7%;
+  color: #d0dfc7;
+  font-size: 20px;
+  animation-delay: -2.6s;
+}
+
+.charm-ten {
+  top: 12%;
+  left: 26%;
+  color: #e8c99a;
+  font-size: 19px;
+  animation-delay: -3.2s;
 }
 
 .letter-paper {
