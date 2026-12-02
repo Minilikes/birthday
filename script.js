@@ -24,17 +24,20 @@ const gifts = [
 const birthdayLetter = `I wish you a very happy birthday, Shruti Didi. I hope you have a great year and the best future. Bhagwan aapko bahut ameer banaye thankyou for always being there for me love you 💋💋💋💋`;
 
 const welcomeNote = document.querySelector("#welcome-note");
-const giftArea = document.querySelector("#gift-area");
 const giftContent = document.querySelector("#gift-content");
 const giftKicker = document.querySelector("#gift-kicker");
 const giftTitle = document.querySelector("#gift-title");
 const mediaFrame = document.querySelector("#media-frame");
 const letterPaper = document.querySelector("#letter-paper");
 const letterText = document.querySelector("#letter-text");
-const actionButton = document.querySelector("#action-button");
-const tapHint = document.querySelector("#tap-hint");
 const progress = document.querySelector("#progress");
 const pageMessage = document.querySelector("#page-message");
+const giftButtons = [...document.querySelectorAll(".gift")];
+const surpriseOverlay = document.querySelector("#surprise-overlay");
+const surpriseImage = document.querySelector("#surprise-image");
+const surpriseBackdrop = document.querySelector("#surprise-backdrop");
+const surpriseAudio = document.querySelector("#surprise-audio");
+const surpriseClose = document.querySelector("#surprise-close");
 
 let currentGift = -1;
 let birthdaySong;
@@ -54,31 +57,42 @@ function updateProgress() {
   });
 }
 
+function updateGiftButtons() {
+  giftButtons.forEach((button, index) => {
+    button.disabled = index > currentGift + 1;
+    button.classList.toggle("is-active", index === currentGift);
+    button.classList.toggle("is-opened", index < currentGift);
+  });
+}
+
+function animateGift(button) {
+  button.classList.remove("is-opening", "is-opened");
+  void button.offsetWidth;
+  button.classList.add("is-opening");
+  window.setTimeout(() => {
+    button.classList.remove("is-opening");
+    button.classList.add("is-opened");
+  }, 720);
+}
+
 function openGift(index) {
+  if (index > currentGift + 1) return;
+
   currentGift = index;
   const gift = gifts[index];
+  const previousVideo = mediaFrame.querySelector("video");
+  if (previousVideo) previousVideo.pause();
 
-  if (index === 0) {
-    welcomeNote.hidden = true;
-    giftArea.hidden = false;
-    progress.hidden = false;
-    pageMessage.textContent = "Your first little surprise is ready.";
-  } else {
-    const previousVideo = mediaFrame.querySelector("video");
-    if (previousVideo) previousVideo.pause();
-    giftContent.hidden = false;
-    pageMessage.textContent = "A few little things, picked just for you.";
-  }
-
-  document.querySelectorAll(".gift").forEach((box, boxIndex) => {
-    box.classList.toggle("is-active", boxIndex === index);
-    box.classList.toggle("is-opened", boxIndex < index);
-  });
-
+  surpriseOverlay.hidden = true;
+  document.body.classList.remove("has-surprise-open");
+  welcomeNote.hidden = true;
+  progress.hidden = false;
+  pageMessage.textContent = "A few little things, picked just for you.";
   giftContent.hidden = false;
   giftKicker.textContent = gift.kicker;
   giftTitle.textContent = gift.title;
   letterPaper.hidden = gift.kind !== "letter";
+  animateGift(giftButtons[index]);
 
   if (gift.kind === "video") {
     const video = document.createElement("video");
@@ -87,9 +101,11 @@ function openGift(index) {
     video.preload = "metadata";
     video.src = "assets/birthday-video.mp4";
     video.setAttribute("aria-label", "Your birthday video");
-    video.addEventListener("error", () => {
-      showMediaPlaceholder(gift.icon, gift.placeholder);
-    }, { once: true });
+    video.addEventListener(
+      "error",
+      () => showMediaPlaceholder(gift.icon, gift.placeholder),
+      { once: true },
+    );
     mediaFrame.replaceChildren(video);
     video.play().catch(() => {
       // The video controls remain available if the browser blocks autoplay.
@@ -98,18 +114,35 @@ function openGift(index) {
     mediaFrame.replaceChildren();
     letterText.textContent = birthdayLetter;
   } else {
-    const image = document.createElement("img");
-    image.src = "assets/birthday-photo.jpg";
-    image.alt = "A birthday photo surprise";
-    image.addEventListener("error", () => {
-      showMediaPlaceholder(gift.icon, gift.placeholder);
-    }, { once: true });
-    mediaFrame.replaceChildren(image);
-    startBirthdaySong();
+    mediaFrame.replaceChildren();
+    openBirthdayPhoto();
   }
 
   updateProgress();
-  updateButton();
+  updateGiftButtons();
+}
+
+function openBirthdayPhoto() {
+  document.querySelector(".surprise-fallback")?.remove();
+  surpriseImage.hidden = false;
+  surpriseImage.src = "assets/birthday-photo.jpg";
+  surpriseBackdrop.src = "assets/birthday-photo.jpg";
+  surpriseImage.addEventListener(
+    "error",
+    () => {
+      surpriseImage.hidden = true;
+      const placeholder = document.createElement("p");
+      placeholder.className = "surprise-fallback";
+      placeholder.textContent =
+        "Your birthday photo will be here soon. Happy birthday, Shruti Didi!";
+      document.querySelector(".surprise-content").insertBefore(placeholder, surpriseAudio);
+    },
+    { once: true },
+  );
+  surpriseOverlay.hidden = false;
+  document.body.classList.add("has-surprise-open");
+  surpriseClose.focus();
+  startBirthdaySong();
 }
 
 function startBirthdaySong() {
@@ -118,10 +151,11 @@ function startBirthdaySong() {
     birthdaySong.loop = true;
     birthdaySong.controls = true;
     birthdaySong.setAttribute("aria-label", "Birthday song playback controls");
-    mediaFrame.append(birthdaySong);
+    surpriseAudio.replaceChildren(birthdaySong);
   }
 
   birthdaySong.play().catch(() => {
+    if (surpriseAudio.querySelector(".audio-controls")) return;
     const audioControls = document.createElement("div");
     audioControls.className = "audio-controls";
     const note = document.createElement("span");
@@ -131,31 +165,29 @@ function startBirthdaySong() {
     playButton.textContent = "Play birthday song";
     playButton.addEventListener("click", () => birthdaySong.play());
     audioControls.append(note, playButton);
-    mediaFrame.append(audioControls);
+    surpriseAudio.append(audioControls);
   });
 }
 
-function updateButton() {
-  if (currentGift < 0) {
-    actionButton.innerHTML = 'Open your first gift <span aria-hidden="true">↗</span>';
-    tapHint.textContent = "tap the button to begin your surprises";
-  } else if (currentGift < gifts.length - 1) {
-    actionButton.innerHTML = `Open gift ${currentGift + 2} <span aria-hidden="true">↗</span>`;
-    tapHint.textContent = "when you're ready, tap to open the next gift";
-  } else {
-    actionButton.innerHTML = 'Play the birthday song again <span aria-hidden="true">♪</span>';
-    tapHint.textContent = "the best part of today is celebrating you";
-  }
+function closeSurprise() {
+  surpriseOverlay.hidden = true;
+  document.body.classList.remove("has-surprise-open");
+  giftButtons[currentGift].focus();
 }
 
-actionButton.addEventListener("click", () => {
-  if (currentGift < gifts.length - 1) {
-    openGift(currentGift + 1);
-  } else if (birthdaySong) {
-    birthdaySong.currentTime = 0;
-    birthdaySong.play();
+giftButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    openGift(Number(button.dataset.gift) - 1);
+  });
+});
+
+surpriseClose.addEventListener("click", closeSurprise);
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !surpriseOverlay.hidden) {
+    closeSurprise();
   }
 });
 
 showMediaPlaceholder(gifts[0].icon, gifts[0].placeholder);
-updateButton();
+updateGiftButtons();

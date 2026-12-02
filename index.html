@@ -28,6 +28,12 @@
       </header>
 
       <section class="birthday-card" aria-live="polite">
+        <div class="floating-charms" aria-hidden="true">
+          <span class="charm charm-star">✧</span>
+          <span class="charm charm-flower">✿</span>
+          <span class="charm charm-heart">♡</span>
+          <span class="charm charm-sparkle">✦</span>
+        </div>
         <div class="paper-hole" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="card-content">
           <div class="eyebrow"><span aria-hidden="true">✧</span> TODAY IS YOUR DAY <span aria-hidden="true">✧</span></div>
@@ -38,27 +44,27 @@
 
           <div class="welcome-note" id="welcome-note">
             <span class="note-doodle" aria-hidden="true">♡</span>
-            <p>Three little gifts are waiting inside.<br />Shall we open them together?</p>
+            <p>Three little gifts are waiting inside.<br />Tap each box to open your surprises.</p>
             <span class="note-signoff">with lots of love,</span>
           </div>
 
-          <div class="gift-area" id="gift-area" hidden>
+          <div class="gift-area" id="gift-area">
             <div class="gift-row" aria-label="Three birthday gifts">
-              <div class="gift gift-one" data-gift="1">
+              <button class="gift gift-one" data-gift="1" type="button" aria-label="Open gift 1: a little movie">
                 <span class="gift-number">01</span>
                 <span class="gift-box" aria-hidden="true"><i></i></span>
                 <span class="gift-label">a little movie</span>
-              </div>
-              <div class="gift gift-two" data-gift="2">
+              </button>
+              <button class="gift gift-two" data-gift="2" type="button" aria-label="Open gift 2: a little note" disabled>
                 <span class="gift-number">02</span>
                 <span class="gift-box" aria-hidden="true"><i></i></span>
                 <span class="gift-label">a little note</span>
-              </div>
-              <div class="gift gift-three" data-gift="3">
+              </button>
+              <button class="gift gift-three" data-gift="3" type="button" aria-label="Open gift 3: one last surprise" disabled>
                 <span class="gift-number">03</span>
                 <span class="gift-box" aria-hidden="true"><i></i></span>
                 <span class="gift-label">one last surprise</span>
-              </div>
+              </button>
             </div>
 
             <article class="gift-content" id="gift-content" hidden>
@@ -76,10 +82,6 @@
             </article>
           </div>
 
-          <button class="action-button" id="action-button" type="button">
-            Open your first gift <span aria-hidden="true">↗</span>
-          </button>
-          <p class="tap-hint" id="tap-hint">tap the button to begin your surprises</p>
           <div class="progress" id="progress" aria-label="Birthday surprise progress" hidden>
             <span class="progress-step is-current" data-step="1">01</span>
             <span class="progress-line"></span>
@@ -96,5 +98,30 @@
         <span class="footer-sparkle" aria-hidden="true">✧ &nbsp; ✿ &nbsp; ✧</span>
       </footer>
     </main>
+    <section
+      class="surprise-overlay"
+      id="surprise-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="surprise-title"
+      hidden
+    >
+      <img class="surprise-backdrop" id="surprise-backdrop" alt="" aria-hidden="true" />
+      <div class="celebration-charms" aria-hidden="true">
+        <span class="celebration-charm charm-one">✿</span>
+        <span class="celebration-charm charm-two">♡</span>
+        <span class="celebration-charm charm-three">✧</span>
+        <span class="celebration-charm charm-four">✦</span>
+        <span class="celebration-charm charm-five">♡</span>
+        <span class="celebration-charm charm-six">✿</span>
+      </div>
+      <button class="surprise-close" id="surprise-close" type="button" aria-label="Close birthday photo">×</button>
+      <div class="surprise-content">
+        <p class="surprise-caption" id="surprise-title">A little birthday magic for you, Shruti Didi!</p>
+        <img class="surprise-image" id="surprise-image" alt="A guinea pig celebrating Shruti Didi's birthday" />
+        <div class="surprise-audio" id="surprise-audio"></div>
+        <p class="surprise-footer">Happy birthday, with love from Mini <span aria-hidden="true">♡</span></p>
+      </div>
+    </section>
   </body>
 </html>
