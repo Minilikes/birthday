@@ -30,6 +30,7 @@ const pageMessage = document.querySelector("#page-message");
 const giftButtons = [...document.querySelectorAll(".gift")];
 const surpriseOverlay = document.querySelector("#surprise-overlay");
 const surpriseTitle = document.querySelector("#surprise-title");
+const surpriseFooter = document.querySelector("#surprise-footer");
 const surpriseVideo = document.querySelector("#surprise-video");
 const surpriseImage = document.querySelector("#surprise-image");
 const surpriseBackdrop = document.querySelector("#surprise-backdrop");
@@ -107,7 +108,8 @@ function openGift(index) {
 
 function openBirthdayVideo() {
   document.querySelector(".surprise-fallback")?.remove();
-  surpriseTitle.textContent = "A little video made just for you, Shruti Didi!";
+  surpriseTitle.hidden = true;
+  surpriseFooter.hidden = true;
   surpriseClose.setAttribute("aria-label", "Close birthday video");
   surpriseBackdrop.hidden = true;
   surpriseImage.hidden = true;
@@ -135,7 +137,9 @@ function openBirthdayVideo() {
 
 function openBirthdayPhoto() {
   document.querySelector(".surprise-fallback")?.remove();
+  surpriseTitle.hidden = false;
   surpriseTitle.textContent = "A little birthday magic for you, Shruti Didi!";
+  surpriseFooter.hidden = false;
   surpriseClose.setAttribute("aria-label", "Close birthday photo");
   surpriseVideo.pause();
   surpriseVideo.hidden = true;
