@@ -84,6 +84,9 @@ function openGift(index) {
   giftContent.hidden = false;
   giftKicker.textContent = gift.kicker;
   giftTitle.textContent = gift.title;
+  giftTitle.hidden = gift.kind === "video";
+  giftContent.querySelector(".content-heading").hidden = gift.kind === "video";
+  mediaFrame.classList.remove("video-preview-frame");
   letterPaper.hidden = gift.kind !== "letter";
   animateGift(giftButtons[index]);
 
@@ -108,6 +111,7 @@ function openGift(index) {
 
 function openBirthdayVideo() {
   document.querySelector(".surprise-fallback")?.remove();
+  surpriseVideo.className = "surprise-video";
   surpriseTitle.hidden = true;
   surpriseFooter.hidden = true;
   surpriseClose.setAttribute("aria-label", "Close birthday video");
@@ -192,6 +196,12 @@ function startBirthdaySong() {
 
 function closeSurprise() {
   surpriseVideo.pause();
+  if (currentGift === 0) {
+    surpriseVideo.className = "video-preview";
+    surpriseVideo.hidden = false;
+    mediaFrame.classList.add("video-preview-frame");
+    mediaFrame.replaceChildren(surpriseVideo);
+  }
   surpriseOverlay.hidden = true;
   document.body.classList.remove("has-surprise-open");
   giftButtons[currentGift].focus();
